@@ -222,7 +222,7 @@ def automate_get_cli_mac(project_title, team_name):
         
         # Optional prompt which might not appear
         try:
-            child.expect("Your lib folder is not empty", timeout=10)
+            child.expect("Your lib folder is not empty", timeout=30)
             child.send("\r")
         except pexpect.TIMEOUT:
             pass
@@ -236,21 +236,42 @@ def automate_get_cli_mac(project_title, team_name):
         print("Process finished.")
 
 def automate_get_cli_win(project_title, team_name):
-    child = wexpect.spawn("get create project")
-    prompts = [
-        ("Select which type of project", "\r"),
-        ("What is the name of the project?", f"{project_title}\r"),
-        ("What is your company's domain?", f"com.{team_name}\r"),
-        ("What language do you want to use on ios?", "\r"),
-        ("What language do you want to use on android?", "\r"),
-        ("Do you want to use some linter?", "\r"),
-        ("Which architecture do you want to use?", "\r"),
-        ("Your lib folder is not empty", "\r")
-    ]
-    for pattern, response in prompts:
-        child.expect(pattern, timeout=None)
-        child.send(response)
-    child.wait()
+    try:
+        child = wexpect.spawn("get create project", encoding="utf-8", timeout=30)
+        child.logfile = sys.stdout  # Log output for debug
+
+        prompts = [
+            ("Select which type of project", "\r\n"),
+            ("What is the name of the project?", f"{project_title}\r\n"),
+            ("What is your company's domain?", f"com.{team_name}\r\n"),
+            ("What language do you want to use on ios?", "\r\n"),
+            ("What language do you want to use on android?", "\r\n"),
+            ("Do you want to use some linter?", "\r\n"),
+            ("Which architecture do you want to use?", "\r\n"),
+        ]
+
+        for pattern, response in prompts:
+            child.expect(pattern, timeout=90)
+            child.send(response)
+
+        try:
+            child.expect("Your lib folder is not empty", timeout=30)
+            child.send("\r\n")
+        except wexpect.TIMEOUT:
+            pass
+
+        child.expect(wexpect.EOF, timeout=90)
+        child.wait()
+
+    except wexpect.TIMEOUT as e:
+        print(f"Timeout waiting for prompt: {e}")
+        print(f"Before: {child.before}")
+        print(f"After: {child.after}")
+    except wexpect.EOF:
+        print("Process finished.")
+    except Exception as e:
+        print(f"Unexpected error: {e}")
+
 
 # =======================
 # Main Script Flow

@@ -9,9 +9,15 @@
         - Open powershell as admin
         - Go to project directory of auto_project 
         - Or you can open VS Code as admin and open the auto_project directory
-    * Run commands
-``` .\venv\Scripts\activate ```
-```python3 project_win.py```
+
+    * Start virtual environment
+``` 
+.\venv\Scripts\activate 
+```
+    * Run the script
+```
+python3 project_win.py
+```
 
 
 ## For mac

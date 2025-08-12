@@ -4,15 +4,16 @@
 ## run using python venv(Virtual environment) to bypass system installation of pip packages
 
 ## Steps to run the script after Setup
+
     * Open project_dir terminal
         - Open powershell as admin
         - Go to project directory of auto_project 
         - Or you can open VS Code as admin and open the auto_project directory
     * Run commands
-        - ```
+        ```
         .\venv\Scripts\activate
         ```
-        - ```
+         ```
         python3 project_win.py
         ```
 

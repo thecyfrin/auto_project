@@ -2,3 +2,5 @@
 /.DS_Store
 \myenv
 \venv
+config.bat
+node_modules

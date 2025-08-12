@@ -41,7 +41,9 @@ from prompt_toolkit.layout.processors import (
 from prompt_toolkit.cursor_shapes import CursorShape, ModalCursorShapeConfig
 
 
-WORKING_DIR = "~/Workings/personal"
+import utils.transport
+import utils.session
+WORKING_DIR = "~/projects"
 
 # =======================
 # Utility Functions

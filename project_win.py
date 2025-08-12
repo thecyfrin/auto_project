@@ -41,9 +41,9 @@ from prompt_toolkit.layout.processors import (
 from prompt_toolkit.cursor_shapes import CursorShape, ModalCursorShapeConfig
 
 
-WORKING_DIR = r"D:\mushfiq_project"
-flutter_bin_path = r"C:\Users\Mushfiqr.DESKTOP-KLFODRS\flutter\bin\flutter.bat"
-get_cli_path = r"C:\Users\Mushfiqr.DESKTOP-KLFODRS\AppData\Local\Pub\Cache\bin\get.bat"
+WORKING_DIR = r"D:\Asif"
+flutter_bin_path = r"C:\src\flutter\bin\flutter.bat"
+get_cli_path = r"C:\Users\Asif\AppData\Local\Pub\Cache\bin\get.bat"
 
 # =======================
 # Utility Functions

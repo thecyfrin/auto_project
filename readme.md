@@ -5,16 +5,16 @@
 
 ## Steps to run the script after Setup
 
-    * Open project_dir terminal
+   #### Open project_dir terminal
         - Open powershell as admin
         - Go to project directory of auto_project 
         - Or you can open VS Code as admin and open the auto_project directory
 
-    * Start virtual environment
+ #### Start virtual environment
 ``` 
 .\venv\Scripts\activate 
 ```
-    * Run the script
+#### Run the script
 ```
 python3 project_win.py
 ```
